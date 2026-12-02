@@ -1,0 +1,1270 @@
+{
+  "generated_by": "publisher.strategy_lab",
+  "scenario": {
+    "callers": [
+      {
+        "tenant_id": "acme-bank",
+        "caller_id": "batch-etl",
+        "kind": "legacy-pos",
+        "capabilities": [
+          "schema:labels.v1-order"
+        ],
+        "description": "银行离线 ETL，按 v1 位置下标读标签"
+      },
+      {
+        "tenant_id": "acme-bank",
+        "caller_id": "risk-console",
+        "kind": "legacy-pos",
+        "capabilities": [
+          "schema:labels.v1-order"
+        ],
+        "description": "风控控制台旧前端，硬编码 v1 九标签顺序"
+      },
+      {
+        "tenant_id": "globemedia",
+        "caller_id": "mobile-app",
+        "kind": "new-native",
+        "capabilities": [
+          "schema:labels.v2"
+        ],
+        "description": "新媒体 App，原生消费 v2 六标签"
+      },
+      {
+        "tenant_id": "globemedia",
+        "caller_id": "cms-importer",
+        "kind": "legacy-pos",
+        "capabilities": [
+          "schema:labels.v1-order"
+        ],
+        "description": "CMS 导入管道仍依赖旧标签顺序"
+      },
+      {
+        "tenant_id": "healthline",
+        "caller_id": "api-v2",
+        "kind": "new-native",
+        "capabilities": [
+          "schema:labels.v2"
+        ],
+        "description": "健康业务新 API，原生 v2（含合并类）"
+      },
+      {
+        "tenant_id": "healthline",
+        "caller_id": "partner-feed",
+        "kind": "legacy-proj-aware",
+        "capabilities": [
+          "schema:labels.v1-order",
+          "view:group-sidecar"
+        ],
+        "description": "合作方推送，旧顺序 + 已适配组侧车与 null 语义"
+      },
+      {
+        "tenant_id": "weathertech",
+        "caller_id": "legacy-www",
+        "kind": "legacy-pos",
+        "capabilities": [
+          "schema:labels.v1-order"
+        ],
+        "description": "天气科技门户旧站点，依赖 v1 顺序（含 weather/tech）"
+      },
+      {
+        "tenant_id": "weathertech",
+        "caller_id": "research-lab",
+        "kind": "new-native",
+        "capabilities": [
+          "schema:labels.v2"
+        ],
+        "description": "研究院实验台，已切换 v2 原生契约"
+      }
+    ],
+    "corpus_size": 26,
+    "requests_per_strategy": 208
+  },
+  "strategies": [
+    {
+      "strategy": "tenant_pin",
+      "title": "逐租户锁版本 (tenant pin)",
+      "config_version": "cfg-pin-mixed-20261202",
+      "config": {
+        "config_version": "cfg-pin-mixed-20261202",
+        "strategy": "tenant_pin",
+        "default_version": "v1",
+        "enabled_versions": [
+          "v1",
+          "v2"
+        ],
+        "tenant_pins": {
+          "acme-bank": "v1",
+          "weathertech": "v1",
+          "globemedia": "v2",
+          "healthline": "v2"
+        },
+        "capability_rules": [],
+        "note": "逐租户锁版本：acme-bank 与 weathertech 锁定 v1；globemedia 与 healthline 锁定 v2。调用方能力只决定输出视图（原生或旧顺序投影）。"
+      },
+      "events_path": "reports/runs/tenant_pin/events.jsonl",
+      "total_requests": 208,
+      "route_version_counts": {
+        "v1": 104,
+        "v2": 104
+      },
+      "wire_contract_counts": {
+        "legacy-v1-order": 130,
+        "native": 78
+      },
+      "bucket_counts": {
+        "v1_legacy_native": 78,
+        "v2_native": 52,
+        "v2_legacy_projection": 52,
+        "v1_native": 26
+      },
+      "kind_bucket_counts": {
+        "legacy-pos": {
+          "v1_legacy_native": 78,
+          "v2_legacy_projection": 26
+        },
+        "new-native": {
+          "v2_native": 52,
+          "v1_native": 26
+        },
+        "legacy-proj-aware": {
+          "v2_legacy_projection": 26
+        }
+      },
+      "caller_descriptions": {
+        "batch-etl": "银行离线 ETL，按 v1 位置下标读标签",
+        "risk-console": "风控控制台旧前端，硬编码 v1 九标签顺序",
+        "mobile-app": "新媒体 App，原生消费 v2 六标签",
+        "cms-importer": "CMS 导入管道仍依赖旧标签顺序",
+        "api-v2": "健康业务新 API，原生 v2（含合并类）",
+        "partner-feed": "合作方推送，旧顺序 + 已适配组侧车与 null 语义",
+        "legacy-www": "天气科技门户旧站点，依赖 v1 顺序（含 weather/tech）",
+        "research-lab": "研究院实验台，已切换 v2 原生契约"
+      },
+      "capability_fit": {
+        "exact_native_or_legacy_match": 130,
+        "projection_aware_match": 26,
+        "legacy_order_on_v2_projection": 26,
+        "v2_capable_served_v1": 26
+      },
+      "v2_share": 0.5,
+      "tenant_versions": {
+        "acme-bank": [
+          "v1"
+        ],
+        "globemedia": [
+          "v2"
+        ],
+        "healthline": [
+          "v2"
+        ],
+        "weathertech": [
+          "v1"
+        ]
+      },
+      "multi_version_tenants": {},
+      "within_tenant_text_pairs": 104,
+      "within_tenant_group_winner_disagreements": 0,
+      "naive_zero_fill_hazard": {
+        "projected_responses": 52,
+        "corrupted_argmax": 14,
+        "corruption_rate": 0.2692,
+        "examples": [
+          {
+            "tenant": "globemedia",
+            "caller": "cms-importer",
+            "text": "医院医生为患者实施手术，术后诊断显示药物治疗有效，癌症疫苗临床进展顺利。",
+            "naive_top": "news",
+            "naive_vector_mass": 0.055694828721,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.9443051712785727
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.944); zero-filling its child slots makes naive argmax pick 'news'"
+          },
+          {
+            "tenant": "globemedia",
+            "caller": "cms-importer",
+            "text": "The hospital doctor diagnosed the patient with a rare disease and prescribed surgery plus drug therapy.",
+            "naive_top": "news",
+            "naive_vector_mass": 0.205778492555,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.7942215074446428
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.794); zero-filling its child slots makes naive argmax pick 'news'"
+          },
+          {
+            "tenant": "globemedia",
+            "caller": "cms-importer",
+            "text": "门诊护士提醒患者按时服药，临床症状包括发烧咳嗽，确诊后需要住院治疗。",
+            "naive_top": "news",
+            "naive_vector_mass": 0.21916104715,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.780838952850437
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.781); zero-filling its child slots makes naive argmax pick 'news'"
+          }
+        ]
+      },
+      "cross_model_corpus_agreement": {
+        "corpus_size": 26,
+        "group_caliber_agree": 21,
+        "group_caliber_agree_rate": 0.8077,
+        "shared_native_top_agree": 14,
+        "shared_native_top_agree_rate": 0.5385,
+        "pairs": [
+          {
+            "id": "t01",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t02",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t03",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t04",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t05",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t06",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t07",
+            "expected_group": "g:news",
+            "v1_native_top": "news",
+            "v2_native_top": "news",
+            "v1_group_top": "g:news",
+            "v2_group_top": "g:news",
+            "group_agree": true
+          },
+          {
+            "id": "t08",
+            "expected_group": "g:news",
+            "v1_native_top": "news",
+            "v2_native_top": "news",
+            "v1_group_top": "g:news",
+            "v2_group_top": "g:news",
+            "group_agree": true
+          },
+          {
+            "id": "t09",
+            "expected_group": "g:sports",
+            "v1_native_top": "sports",
+            "v2_native_top": "sports",
+            "v1_group_top": "g:sports",
+            "v2_group_top": "g:sports",
+            "group_agree": true
+          },
+          {
+            "id": "t10",
+            "expected_group": "g:sports",
+            "v1_native_top": "sports",
+            "v2_native_top": "sports",
+            "v1_group_top": "g:sports",
+            "v2_group_top": "g:sports",
+            "group_agree": true
+          },
+          {
+            "id": "t11",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t12",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t13",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t14",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t15",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t16",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t17",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t18",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t19",
+            "expected_group": "g:tech",
+            "v1_native_top": "tech",
+            "v2_native_top": "news",
+            "v1_group_top": "g:tech",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t20",
+            "expected_group": "g:tech",
+            "v1_native_top": "tech",
+            "v2_native_top": "news",
+            "v1_group_top": "g:tech",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t21",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t22",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t23",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t24",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t25",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t26",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          }
+        ]
+      },
+      "reconcile_ok": true,
+      "reconcile_checks": [
+        {
+          "name": "event_count_nonempty",
+          "ok": true,
+          "detail": "208 events"
+        },
+        {
+          "name": "route_conversion_bound_to_same_version",
+          "ok": true,
+          "detail": "all 208 events carry matching model/schema/converter"
+        },
+        {
+          "name": "native_probabilities_valid",
+          "ok": true,
+          "detail": "values in [0,1], schema-bound, sums ~1"
+        },
+        {
+          "name": "group_caliber_partition_closes",
+          "ok": true,
+          "detail": "groups partition each schema and sum to 1"
+        },
+        {
+          "name": "count_identity",
+          "ok": true,
+          "detail": "by_model={'v1': 104, 'v2': 104} by_phase={'mixed': 208}"
+        },
+        {
+          "name": "legacy_projection_no_split_no_zerofill",
+          "ok": true,
+          "detail": "merged children/retired slots are null with correct status; group aggregate carried unsplit"
+        }
+      ],
+      "group_caliber_table": {
+        "caliber": "group:ontology-g1",
+        "groups": [
+          {
+            "group_id": "g:news",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "news"
+              ],
+              [
+                "labels.v2",
+                "news"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:sports",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "sports"
+              ],
+              [
+                "labels.v2",
+                "sports"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:finance",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "finance"
+              ],
+              [
+                "labels.v2",
+                "finance"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:education",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "education"
+              ],
+              [
+                "labels.v2",
+                "education"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:entertainment",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "entertainment"
+              ],
+              [
+                "labels.v2",
+                "entertainment"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:medical_health",
+            "note": "merged across versions — aggregate at group caliber",
+            "members": [
+              [
+                "labels.v1",
+                "medical"
+              ],
+              [
+                "labels.v1",
+                "wellness"
+              ],
+              [
+                "labels.v2",
+                "medical_health"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:weather",
+            "note": "v1-only retired label; no v2 counterpart",
+            "members": [
+              [
+                "labels.v1",
+                "weather"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:tech",
+            "note": "v1-only retired label; no v2 counterpart",
+            "members": [
+              [
+                "labels.v1",
+                "tech"
+              ]
+            ]
+          }
+        ],
+        "winner_counts": {
+          "mixed": {
+            "g:medical_health": 56,
+            "g:news": 36,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 12,
+            "g:tech": 8
+          }
+        },
+        "observed": {
+          "mixed": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 104,
+            "g:tech": 104
+          }
+        },
+        "mean_prob": {
+          "mixed": {
+            "g:news": 0.07548465217187418,
+            "g:sports": 0.10418461318559315,
+            "g:finance": 0.152504174425226,
+            "g:education": 0.13482400754584883,
+            "g:entertainment": 0.14574640483159784,
+            "g:medical_health": 0.2716120557334917,
+            "g:weather": 0.11681403928253707,
+            "g:tech": 0.11447414493019913
+          }
+        }
+      },
+      "native_winner_counts": {
+        "v1": {
+          "medical": 12,
+          "wellness": 16,
+          "news": 8,
+          "sports": 8,
+          "finance": 16,
+          "education": 12,
+          "entertainment": 12,
+          "weather": 12,
+          "tech": 8
+        },
+        "v2": {
+          "medical_health": 28,
+          "news": 28,
+          "sports": 8,
+          "finance": 16,
+          "education": 12,
+          "entertainment": 12
+        }
+      }
+    },
+    {
+      "strategy": "capability",
+      "title": "按调用方能力切换 (capability)",
+      "config_version": "cfg-capability-mixed-20261202",
+      "config": {
+        "config_version": "cfg-capability-mixed-20261202",
+        "strategy": "capability",
+        "default_version": "v1",
+        "enabled_versions": [
+          "v1",
+          "v2"
+        ],
+        "tenant_pins": {},
+        "capability_rules": [
+          {
+            "name": "v2-native-callers",
+            "version": "v2",
+            "wire": "native",
+            "any_capabilities": [
+              "schema:labels.v2"
+            ],
+            "all_capabilities": []
+          },
+          {
+            "name": "legacy-sidecar-aware",
+            "version": "v2",
+            "wire": "legacy-v1-order",
+            "any_capabilities": [],
+            "all_capabilities": [
+              "schema:labels.v1-order",
+              "view:group-sidecar"
+            ]
+          },
+          {
+            "name": "legacy-order-only",
+            "version": "v1",
+            "wire": "legacy-v1-order",
+            "any_capabilities": [],
+            "all_capabilities": [
+              "schema:labels.v1-order"
+            ]
+          }
+        ],
+        "note": "按调用方能力切换：声明 v2 原生契约的调用方走 v2 原生；支持组侧车的旧顺序调用方走 v2+诚实投影；纯旧顺序调用方走仍在役的 v1 原生旧顺序。规则按序匹配，停用版本会回退 default。"
+      },
+      "events_path": "reports/runs/capability/events.jsonl",
+      "total_requests": 208,
+      "route_version_counts": {
+        "v1": 104,
+        "v2": 104
+      },
+      "wire_contract_counts": {
+        "legacy-v1-order": 130,
+        "native": 78
+      },
+      "bucket_counts": {
+        "v1_legacy_native": 104,
+        "v2_native": 78,
+        "v2_legacy_projection": 26
+      },
+      "kind_bucket_counts": {
+        "legacy-pos": {
+          "v1_legacy_native": 104
+        },
+        "new-native": {
+          "v2_native": 78
+        },
+        "legacy-proj-aware": {
+          "v2_legacy_projection": 26
+        }
+      },
+      "caller_descriptions": {
+        "batch-etl": "银行离线 ETL，按 v1 位置下标读标签",
+        "risk-console": "风控控制台旧前端，硬编码 v1 九标签顺序",
+        "mobile-app": "新媒体 App，原生消费 v2 六标签",
+        "cms-importer": "CMS 导入管道仍依赖旧标签顺序",
+        "api-v2": "健康业务新 API，原生 v2（含合并类）",
+        "partner-feed": "合作方推送，旧顺序 + 已适配组侧车与 null 语义",
+        "legacy-www": "天气科技门户旧站点，依赖 v1 顺序（含 weather/tech）",
+        "research-lab": "研究院实验台，已切换 v2 原生契约"
+      },
+      "capability_fit": {
+        "exact_native_or_legacy_match": 182,
+        "projection_aware_match": 26,
+        "legacy_order_on_v2_projection": 0,
+        "v2_capable_served_v1": 0
+      },
+      "v2_share": 0.5,
+      "tenant_versions": {
+        "acme-bank": [
+          "v1"
+        ],
+        "globemedia": [
+          "v1",
+          "v2"
+        ],
+        "healthline": [
+          "v2"
+        ],
+        "weathertech": [
+          "v1",
+          "v2"
+        ]
+      },
+      "multi_version_tenants": {
+        "globemedia": [
+          "v1",
+          "v2"
+        ],
+        "weathertech": [
+          "v1",
+          "v2"
+        ]
+      },
+      "within_tenant_text_pairs": 104,
+      "within_tenant_group_winner_disagreements": 10,
+      "naive_zero_fill_hazard": {
+        "projected_responses": 26,
+        "corrupted_argmax": 7,
+        "corruption_rate": 0.2692,
+        "examples": [
+          {
+            "tenant": "healthline",
+            "caller": "partner-feed",
+            "text": "医院医生为患者实施手术，术后诊断显示药物治疗有效，癌症疫苗临床进展顺利。",
+            "naive_top": "news",
+            "naive_vector_mass": 0.055694828721,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.9443051712785727
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.944); zero-filling its child slots makes naive argmax pick 'news'"
+          },
+          {
+            "tenant": "healthline",
+            "caller": "partner-feed",
+            "text": "The hospital doctor diagnosed the patient with a rare disease and prescribed surgery plus drug therapy.",
+            "naive_top": "news",
+            "naive_vector_mass": 0.205778492555,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.7942215074446428
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.794); zero-filling its child slots makes naive argmax pick 'news'"
+          },
+          {
+            "tenant": "healthline",
+            "caller": "partner-feed",
+            "text": "门诊护士提醒患者按时服药，临床症状包括发烧咳嗽，确诊后需要住院治疗。",
+            "naive_top": "news",
+            "naive_vector_mass": 0.21916104715,
+            "honest_top_atom": {
+              "kind": "group",
+              "id": "medical_health",
+              "prob": 0.780838952850437
+            },
+            "reason": "merged group 'medical_health' is the top atom (0.781); zero-filling its child slots makes naive argmax pick 'news'"
+          }
+        ]
+      },
+      "cross_model_corpus_agreement": {
+        "corpus_size": 26,
+        "group_caliber_agree": 21,
+        "group_caliber_agree_rate": 0.8077,
+        "shared_native_top_agree": 14,
+        "shared_native_top_agree_rate": 0.5385,
+        "pairs": [
+          {
+            "id": "t01",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t02",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t03",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "medical",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t04",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t05",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t06",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t07",
+            "expected_group": "g:news",
+            "v1_native_top": "news",
+            "v2_native_top": "news",
+            "v1_group_top": "g:news",
+            "v2_group_top": "g:news",
+            "group_agree": true
+          },
+          {
+            "id": "t08",
+            "expected_group": "g:news",
+            "v1_native_top": "news",
+            "v2_native_top": "news",
+            "v1_group_top": "g:news",
+            "v2_group_top": "g:news",
+            "group_agree": true
+          },
+          {
+            "id": "t09",
+            "expected_group": "g:sports",
+            "v1_native_top": "sports",
+            "v2_native_top": "sports",
+            "v1_group_top": "g:sports",
+            "v2_group_top": "g:sports",
+            "group_agree": true
+          },
+          {
+            "id": "t10",
+            "expected_group": "g:sports",
+            "v1_native_top": "sports",
+            "v2_native_top": "sports",
+            "v1_group_top": "g:sports",
+            "v2_group_top": "g:sports",
+            "group_agree": true
+          },
+          {
+            "id": "t11",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t12",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t13",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t14",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t15",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t16",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t17",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t18",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t19",
+            "expected_group": "g:tech",
+            "v1_native_top": "tech",
+            "v2_native_top": "news",
+            "v1_group_top": "g:tech",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t20",
+            "expected_group": "g:tech",
+            "v1_native_top": "tech",
+            "v2_native_top": "news",
+            "v1_group_top": "g:tech",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          },
+          {
+            "id": "t21",
+            "expected_group": "g:medical_health",
+            "v1_native_top": "wellness",
+            "v2_native_top": "medical_health",
+            "v1_group_top": "g:medical_health",
+            "v2_group_top": "g:medical_health",
+            "group_agree": true
+          },
+          {
+            "id": "t22",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t23",
+            "expected_group": "g:education",
+            "v1_native_top": "education",
+            "v2_native_top": "education",
+            "v1_group_top": "g:education",
+            "v2_group_top": "g:education",
+            "group_agree": true
+          },
+          {
+            "id": "t24",
+            "expected_group": "g:entertainment",
+            "v1_native_top": "entertainment",
+            "v2_native_top": "entertainment",
+            "v1_group_top": "g:entertainment",
+            "v2_group_top": "g:entertainment",
+            "group_agree": true
+          },
+          {
+            "id": "t25",
+            "expected_group": "g:finance",
+            "v1_native_top": "finance",
+            "v2_native_top": "finance",
+            "v1_group_top": "g:finance",
+            "v2_group_top": "g:finance",
+            "group_agree": true
+          },
+          {
+            "id": "t26",
+            "expected_group": "g:weather",
+            "v1_native_top": "weather",
+            "v2_native_top": "news",
+            "v1_group_top": "g:weather",
+            "v2_group_top": "g:news",
+            "group_agree": false
+          }
+        ]
+      },
+      "reconcile_ok": true,
+      "reconcile_checks": [
+        {
+          "name": "event_count_nonempty",
+          "ok": true,
+          "detail": "208 events"
+        },
+        {
+          "name": "route_conversion_bound_to_same_version",
+          "ok": true,
+          "detail": "all 208 events carry matching model/schema/converter"
+        },
+        {
+          "name": "native_probabilities_valid",
+          "ok": true,
+          "detail": "values in [0,1], schema-bound, sums ~1"
+        },
+        {
+          "name": "group_caliber_partition_closes",
+          "ok": true,
+          "detail": "groups partition each schema and sum to 1"
+        },
+        {
+          "name": "count_identity",
+          "ok": true,
+          "detail": "by_model={'v1': 104, 'v2': 104} by_phase={'mixed': 208}"
+        },
+        {
+          "name": "legacy_projection_no_split_no_zerofill",
+          "ok": true,
+          "detail": "merged children/retired slots are null with correct status; group aggregate carried unsplit"
+        }
+      ],
+      "group_caliber_table": {
+        "caliber": "group:ontology-g1",
+        "groups": [
+          {
+            "group_id": "g:news",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "news"
+              ],
+              [
+                "labels.v2",
+                "news"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:sports",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "sports"
+              ],
+              [
+                "labels.v2",
+                "sports"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:finance",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "finance"
+              ],
+              [
+                "labels.v2",
+                "finance"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:education",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "education"
+              ],
+              [
+                "labels.v2",
+                "education"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:entertainment",
+            "note": "1:1 shared label",
+            "members": [
+              [
+                "labels.v1",
+                "entertainment"
+              ],
+              [
+                "labels.v2",
+                "entertainment"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:medical_health",
+            "note": "merged across versions — aggregate at group caliber",
+            "members": [
+              [
+                "labels.v1",
+                "medical"
+              ],
+              [
+                "labels.v1",
+                "wellness"
+              ],
+              [
+                "labels.v2",
+                "medical_health"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:weather",
+            "note": "v1-only retired label; no v2 counterpart",
+            "members": [
+              [
+                "labels.v1",
+                "weather"
+              ]
+            ]
+          },
+          {
+            "group_id": "g:tech",
+            "note": "v1-only retired label; no v2 counterpart",
+            "members": [
+              [
+                "labels.v1",
+                "tech"
+              ]
+            ]
+          }
+        ],
+        "winner_counts": {
+          "mixed": {
+            "g:medical_health": 56,
+            "g:news": 36,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 12,
+            "g:tech": 8
+          }
+        },
+        "observed": {
+          "mixed": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 104,
+            "g:tech": 104
+          }
+        },
+        "mean_prob": {
+          "mixed": {
+            "g:news": 0.07548465217187413,
+            "g:sports": 0.10418461318559319,
+            "g:finance": 0.15250417442522604,
+            "g:education": 0.13482400754584892,
+            "g:entertainment": 0.14574640483159798,
+            "g:medical_health": 0.2716120557334916,
+            "g:weather": 0.11681403928253707,
+            "g:tech": 0.11447414493019913
+          }
+        }
+      },
+      "native_winner_counts": {
+        "v1": {
+          "medical": 12,
+          "wellness": 16,
+          "news": 8,
+          "sports": 8,
+          "finance": 16,
+          "education": 12,
+          "entertainment": 12,
+          "weather": 12,
+          "tech": 8
+        },
+        "v2": {
+          "medical_health": 28,
+          "news": 28,
+          "sports": 8,
+          "finance": 16,
+          "education": 12,
+          "entertainment": 12
+        }
+      }
+    }
+  ]
+}

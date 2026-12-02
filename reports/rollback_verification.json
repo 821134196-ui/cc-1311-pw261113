@@ -1,0 +1,854 @@
+{
+  "generated_by": "publisher.rollback_drill",
+  "all_ok": true,
+  "results": [
+    {
+      "strategy": "tenant_pin",
+      "ok": true,
+      "baseline_config_version": "cfg-baseline-pin-v1",
+      "mixed_config_version": "cfg-pin-mixed-20261202",
+      "rollback_record": {
+        "at": "2026-12-02T14:53:15Z",
+        "reason": "drill[tenant_pin]: rollback to baseline v1",
+        "from_config_version": "cfg-pin-mixed-20261202",
+        "to_config_version": "cfg-baseline-pin-v1",
+        "to_index": 0
+      },
+      "stream_size": 208,
+      "event_log": "/workspace/reports/drill/tenant_pin/events.jsonl",
+      "checks": [
+        {
+          "name": "mixed_window_has_v2_traffic",
+          "ok": true,
+          "detail": "mixed phase: 208 events, 104 routed to v2"
+        },
+        {
+          "name": "rollback_restored_baseline_config",
+          "ok": true,
+          "detail": "current config=cfg-baseline-pin-v1 enabled=['v1']; rollback records=1"
+        },
+        {
+          "name": "post_rollback_routes_all_v1_bound_bundle",
+          "ok": true,
+          "detail": "208 post events all on the v1 bundle"
+        },
+        {
+          "name": "post_rollback_results_match_direct_v1",
+          "ok": true,
+          "detail": "compared 208 responses x 9 positions against direct v1; mismatches=0"
+        },
+        {
+          "name": "all_events_native_outputs_match_routed_model",
+          "ok": true,
+          "detail": "416 events reproduce the exact output of their routed bundle"
+        },
+        {
+          "name": "metrics_reconcile_all_checks",
+          "ok": true,
+          "detail": "all reconcile checks passed"
+        },
+        {
+          "name": "window_counts_reconcile",
+          "ok": true,
+          "detail": "mixed=208 (expect 208), post=208 (expect 208)"
+        },
+        {
+          "name": "merged_group_series_continuous_across_rollback",
+          "ok": true,
+          "detail": "g:medical_health winner counts by phase: {'mixed': 56, 'post_rollback': 56} (v1 children summed at group caliber; v2 merge used directly)"
+        },
+        {
+          "name": "naive_raw_label_cliff_visible",
+          "ok": true,
+          "detail": "raw series split medical/wellness (v1) vs medical_health (v2); weather/tech exist only as v1 series — pooling raw labels would fake a collapse"
+        },
+        {
+          "name": "projected_responses_have_null_slots_and_unsplit_group",
+          "ok": true,
+          "detail": "all v2->legacy responses keep merged/retired slots null and carry splittable=false group"
+        }
+      ],
+      "mismatches": [],
+      "caliber": {
+        "group_winner_counts_by_phase": {
+          "mixed": {
+            "g:medical_health": 56,
+            "g:news": 36,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 12,
+            "g:tech": 8
+          },
+          "post_rollback": {
+            "g:medical_health": 56,
+            "g:news": 16,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 24,
+            "g:tech": 16
+          }
+        },
+        "group_mean_prob_by_phase": {
+          "mixed": {
+            "g:news": 0.07548465217187418,
+            "g:sports": 0.10418461318559315,
+            "g:finance": 0.152504174425226,
+            "g:education": 0.13482400754584883,
+            "g:entertainment": 0.14574640483159784,
+            "g:medical_health": 0.2716120557334917,
+            "g:weather": 0.11681403928253707,
+            "g:tech": 0.11447414493019913
+          },
+          "post_rollback": {
+            "g:news": 0.05535466698161659,
+            "g:sports": 0.08447571806657647,
+            "g:finance": 0.12916678658916983,
+            "g:education": 0.11219619325951152,
+            "g:entertainment": 0.12621673742216583,
+            "g:medical_health": 0.2613017134682234,
+            "g:weather": 0.11681403928253706,
+            "g:tech": 0.11447414493019907
+          }
+        },
+        "group_observed_by_phase": {
+          "mixed": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 104,
+            "g:tech": 104
+          },
+          "post_rollback": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 208,
+            "g:tech": 208
+          }
+        },
+        "naive_raw_winner_counts": {
+          "v1": {
+            "medical": 36,
+            "wellness": 48,
+            "news": 24,
+            "sports": 24,
+            "finance": 48,
+            "education": 36,
+            "entertainment": 36,
+            "weather": 36,
+            "tech": 24
+          },
+          "v2": {
+            "medical_health": 28,
+            "news": 28,
+            "sports": 8,
+            "finance": 16,
+            "education": 12,
+            "entertainment": 12
+          }
+        },
+        "route_counts_by_model": {
+          "v1": 312,
+          "v2": 104
+        },
+        "phase_counts": {
+          "mixed": 208,
+          "post_rollback": 208
+        },
+        "phase_model_counts": {
+          "mixed": {
+            "v1": 104,
+            "v2": 104
+          },
+          "post_rollback": {
+            "v1": 208,
+            "v2": 0
+          }
+        }
+      },
+      "reconcile": {
+        "ok": true,
+        "total_events": 416,
+        "by_model_version": {
+          "v1": 312,
+          "v2": 104
+        },
+        "by_phase": {
+          "mixed": 208,
+          "post_rollback": 208
+        },
+        "native_winner_counts": {
+          "v1": {
+            "medical": 36,
+            "wellness": 48,
+            "news": 24,
+            "sports": 24,
+            "finance": 48,
+            "education": 36,
+            "entertainment": 36,
+            "weather": 36,
+            "tech": 24
+          },
+          "v2": {
+            "medical_health": 28,
+            "news": 28,
+            "sports": 8,
+            "finance": 16,
+            "education": 12,
+            "entertainment": 12
+          }
+        },
+        "group_caliber": {
+          "caliber": "group:ontology-g1",
+          "groups": [
+            {
+              "group_id": "g:news",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "news"
+                ],
+                [
+                  "labels.v2",
+                  "news"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:sports",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "sports"
+                ],
+                [
+                  "labels.v2",
+                  "sports"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:finance",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "finance"
+                ],
+                [
+                  "labels.v2",
+                  "finance"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:education",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "education"
+                ],
+                [
+                  "labels.v2",
+                  "education"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:entertainment",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "entertainment"
+                ],
+                [
+                  "labels.v2",
+                  "entertainment"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:medical_health",
+              "note": "merged across versions — aggregate at group caliber",
+              "members": [
+                [
+                  "labels.v1",
+                  "medical"
+                ],
+                [
+                  "labels.v1",
+                  "wellness"
+                ],
+                [
+                  "labels.v2",
+                  "medical_health"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:weather",
+              "note": "v1-only retired label; no v2 counterpart",
+              "members": [
+                [
+                  "labels.v1",
+                  "weather"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:tech",
+              "note": "v1-only retired label; no v2 counterpart",
+              "members": [
+                [
+                  "labels.v1",
+                  "tech"
+                ]
+              ]
+            }
+          ],
+          "winner_counts": {
+            "mixed": {
+              "g:medical_health": 56,
+              "g:news": 36,
+              "g:sports": 16,
+              "g:finance": 32,
+              "g:education": 24,
+              "g:entertainment": 24,
+              "g:weather": 12,
+              "g:tech": 8
+            },
+            "post_rollback": {
+              "g:medical_health": 56,
+              "g:news": 16,
+              "g:sports": 16,
+              "g:finance": 32,
+              "g:education": 24,
+              "g:entertainment": 24,
+              "g:weather": 24,
+              "g:tech": 16
+            }
+          },
+          "observed": {
+            "mixed": {
+              "g:news": 208,
+              "g:sports": 208,
+              "g:finance": 208,
+              "g:education": 208,
+              "g:entertainment": 208,
+              "g:medical_health": 208,
+              "g:weather": 104,
+              "g:tech": 104
+            },
+            "post_rollback": {
+              "g:news": 208,
+              "g:sports": 208,
+              "g:finance": 208,
+              "g:education": 208,
+              "g:entertainment": 208,
+              "g:medical_health": 208,
+              "g:weather": 208,
+              "g:tech": 208
+            }
+          },
+          "mean_prob": {
+            "mixed": {
+              "g:news": 0.07548465217187418,
+              "g:sports": 0.10418461318559315,
+              "g:finance": 0.152504174425226,
+              "g:education": 0.13482400754584883,
+              "g:entertainment": 0.14574640483159784,
+              "g:medical_health": 0.2716120557334917,
+              "g:weather": 0.11681403928253707,
+              "g:tech": 0.11447414493019913
+            },
+            "post_rollback": {
+              "g:news": 0.05535466698161659,
+              "g:sports": 0.08447571806657647,
+              "g:finance": 0.12916678658916983,
+              "g:education": 0.11219619325951152,
+              "g:entertainment": 0.12621673742216583,
+              "g:medical_health": 0.2613017134682234,
+              "g:weather": 0.11681403928253706,
+              "g:tech": 0.11447414493019907
+            }
+          }
+        },
+        "checks": [
+          {
+            "name": "event_count_nonempty",
+            "ok": true,
+            "detail": "416 events"
+          },
+          {
+            "name": "route_conversion_bound_to_same_version",
+            "ok": true,
+            "detail": "all 416 events carry matching model/schema/converter"
+          },
+          {
+            "name": "native_probabilities_valid",
+            "ok": true,
+            "detail": "values in [0,1], schema-bound, sums ~1"
+          },
+          {
+            "name": "group_caliber_partition_closes",
+            "ok": true,
+            "detail": "groups partition each schema and sum to 1"
+          },
+          {
+            "name": "count_identity",
+            "ok": true,
+            "detail": "by_model={'v1': 312, 'v2': 104} by_phase={'mixed': 208, 'post_rollback': 208}"
+          },
+          {
+            "name": "legacy_projection_no_split_no_zerofill",
+            "ok": true,
+            "detail": "merged children/retired slots are null with correct status; group aggregate carried unsplit"
+          },
+          {
+            "name": "post_rollback_all_v1",
+            "ok": true,
+            "detail": "208 post-rollback events all served by v1"
+          }
+        ]
+      }
+    },
+    {
+      "strategy": "capability",
+      "ok": true,
+      "baseline_config_version": "cfg-baseline-cap-v1",
+      "mixed_config_version": "cfg-capability-mixed-20261202",
+      "rollback_record": {
+        "at": "2026-12-02T14:53:15Z",
+        "reason": "drill[capability]: rollback to baseline v1",
+        "from_config_version": "cfg-capability-mixed-20261202",
+        "to_config_version": "cfg-baseline-cap-v1",
+        "to_index": 0
+      },
+      "stream_size": 208,
+      "event_log": "/workspace/reports/drill/capability/events.jsonl",
+      "checks": [
+        {
+          "name": "mixed_window_has_v2_traffic",
+          "ok": true,
+          "detail": "mixed phase: 208 events, 104 routed to v2"
+        },
+        {
+          "name": "rollback_restored_baseline_config",
+          "ok": true,
+          "detail": "current config=cfg-baseline-cap-v1 enabled=['v1']; rollback records=1"
+        },
+        {
+          "name": "post_rollback_routes_all_v1_bound_bundle",
+          "ok": true,
+          "detail": "208 post events all on the v1 bundle"
+        },
+        {
+          "name": "post_rollback_results_match_direct_v1",
+          "ok": true,
+          "detail": "compared 208 responses x 9 positions against direct v1; mismatches=0"
+        },
+        {
+          "name": "all_events_native_outputs_match_routed_model",
+          "ok": true,
+          "detail": "416 events reproduce the exact output of their routed bundle"
+        },
+        {
+          "name": "metrics_reconcile_all_checks",
+          "ok": true,
+          "detail": "all reconcile checks passed"
+        },
+        {
+          "name": "window_counts_reconcile",
+          "ok": true,
+          "detail": "mixed=208 (expect 208), post=208 (expect 208)"
+        },
+        {
+          "name": "merged_group_series_continuous_across_rollback",
+          "ok": true,
+          "detail": "g:medical_health winner counts by phase: {'mixed': 56, 'post_rollback': 56} (v1 children summed at group caliber; v2 merge used directly)"
+        },
+        {
+          "name": "naive_raw_label_cliff_visible",
+          "ok": true,
+          "detail": "raw series split medical/wellness (v1) vs medical_health (v2); weather/tech exist only as v1 series — pooling raw labels would fake a collapse"
+        },
+        {
+          "name": "projected_responses_have_null_slots_and_unsplit_group",
+          "ok": true,
+          "detail": "all v2->legacy responses keep merged/retired slots null and carry splittable=false group"
+        }
+      ],
+      "mismatches": [],
+      "caliber": {
+        "group_winner_counts_by_phase": {
+          "mixed": {
+            "g:medical_health": 56,
+            "g:news": 36,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 12,
+            "g:tech": 8
+          },
+          "post_rollback": {
+            "g:medical_health": 56,
+            "g:news": 16,
+            "g:sports": 16,
+            "g:finance": 32,
+            "g:education": 24,
+            "g:entertainment": 24,
+            "g:weather": 24,
+            "g:tech": 16
+          }
+        },
+        "group_mean_prob_by_phase": {
+          "mixed": {
+            "g:news": 0.07548465217187413,
+            "g:sports": 0.10418461318559319,
+            "g:finance": 0.15250417442522604,
+            "g:education": 0.13482400754584892,
+            "g:entertainment": 0.14574640483159798,
+            "g:medical_health": 0.2716120557334916,
+            "g:weather": 0.11681403928253707,
+            "g:tech": 0.11447414493019913
+          },
+          "post_rollback": {
+            "g:news": 0.05535466698161659,
+            "g:sports": 0.08447571806657647,
+            "g:finance": 0.12916678658916983,
+            "g:education": 0.11219619325951152,
+            "g:entertainment": 0.12621673742216583,
+            "g:medical_health": 0.2613017134682234,
+            "g:weather": 0.11681403928253706,
+            "g:tech": 0.11447414493019907
+          }
+        },
+        "group_observed_by_phase": {
+          "mixed": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 104,
+            "g:tech": 104
+          },
+          "post_rollback": {
+            "g:news": 208,
+            "g:sports": 208,
+            "g:finance": 208,
+            "g:education": 208,
+            "g:entertainment": 208,
+            "g:medical_health": 208,
+            "g:weather": 208,
+            "g:tech": 208
+          }
+        },
+        "naive_raw_winner_counts": {
+          "v1": {
+            "medical": 36,
+            "wellness": 48,
+            "news": 24,
+            "sports": 24,
+            "finance": 48,
+            "education": 36,
+            "entertainment": 36,
+            "weather": 36,
+            "tech": 24
+          },
+          "v2": {
+            "medical_health": 28,
+            "news": 28,
+            "sports": 8,
+            "finance": 16,
+            "education": 12,
+            "entertainment": 12
+          }
+        },
+        "route_counts_by_model": {
+          "v1": 312,
+          "v2": 104
+        },
+        "phase_counts": {
+          "mixed": 208,
+          "post_rollback": 208
+        },
+        "phase_model_counts": {
+          "mixed": {
+            "v1": 104,
+            "v2": 104
+          },
+          "post_rollback": {
+            "v1": 208,
+            "v2": 0
+          }
+        }
+      },
+      "reconcile": {
+        "ok": true,
+        "total_events": 416,
+        "by_model_version": {
+          "v1": 312,
+          "v2": 104
+        },
+        "by_phase": {
+          "mixed": 208,
+          "post_rollback": 208
+        },
+        "native_winner_counts": {
+          "v1": {
+            "medical": 36,
+            "wellness": 48,
+            "news": 24,
+            "sports": 24,
+            "finance": 48,
+            "education": 36,
+            "entertainment": 36,
+            "weather": 36,
+            "tech": 24
+          },
+          "v2": {
+            "medical_health": 28,
+            "news": 28,
+            "sports": 8,
+            "finance": 16,
+            "education": 12,
+            "entertainment": 12
+          }
+        },
+        "group_caliber": {
+          "caliber": "group:ontology-g1",
+          "groups": [
+            {
+              "group_id": "g:news",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "news"
+                ],
+                [
+                  "labels.v2",
+                  "news"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:sports",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "sports"
+                ],
+                [
+                  "labels.v2",
+                  "sports"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:finance",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "finance"
+                ],
+                [
+                  "labels.v2",
+                  "finance"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:education",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "education"
+                ],
+                [
+                  "labels.v2",
+                  "education"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:entertainment",
+              "note": "1:1 shared label",
+              "members": [
+                [
+                  "labels.v1",
+                  "entertainment"
+                ],
+                [
+                  "labels.v2",
+                  "entertainment"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:medical_health",
+              "note": "merged across versions — aggregate at group caliber",
+              "members": [
+                [
+                  "labels.v1",
+                  "medical"
+                ],
+                [
+                  "labels.v1",
+                  "wellness"
+                ],
+                [
+                  "labels.v2",
+                  "medical_health"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:weather",
+              "note": "v1-only retired label; no v2 counterpart",
+              "members": [
+                [
+                  "labels.v1",
+                  "weather"
+                ]
+              ]
+            },
+            {
+              "group_id": "g:tech",
+              "note": "v1-only retired label; no v2 counterpart",
+              "members": [
+                [
+                  "labels.v1",
+                  "tech"
+                ]
+              ]
+            }
+          ],
+          "winner_counts": {
+            "mixed": {
+              "g:medical_health": 56,
+              "g:news": 36,
+              "g:sports": 16,
+              "g:finance": 32,
+              "g:education": 24,
+              "g:entertainment": 24,
+              "g:weather": 12,
+              "g:tech": 8
+            },
+            "post_rollback": {
+              "g:medical_health": 56,
+              "g:news": 16,
+              "g:sports": 16,
+              "g:finance": 32,
+              "g:education": 24,
+              "g:entertainment": 24,
+              "g:weather": 24,
+              "g:tech": 16
+            }
+          },
+          "observed": {
+            "mixed": {
+              "g:news": 208,
+              "g:sports": 208,
+              "g:finance": 208,
+              "g:education": 208,
+              "g:entertainment": 208,
+              "g:medical_health": 208,
+              "g:weather": 104,
+              "g:tech": 104
+            },
+            "post_rollback": {
+              "g:news": 208,
+              "g:sports": 208,
+              "g:finance": 208,
+              "g:education": 208,
+              "g:entertainment": 208,
+              "g:medical_health": 208,
+              "g:weather": 208,
+              "g:tech": 208
+            }
+          },
+          "mean_prob": {
+            "mixed": {
+              "g:news": 0.07548465217187413,
+              "g:sports": 0.10418461318559319,
+              "g:finance": 0.15250417442522604,
+              "g:education": 0.13482400754584892,
+              "g:entertainment": 0.14574640483159798,
+              "g:medical_health": 0.2716120557334916,
+              "g:weather": 0.11681403928253707,
+              "g:tech": 0.11447414493019913
+            },
+            "post_rollback": {
+              "g:news": 0.05535466698161659,
+              "g:sports": 0.08447571806657647,
+              "g:finance": 0.12916678658916983,
+              "g:education": 0.11219619325951152,
+              "g:entertainment": 0.12621673742216583,
+              "g:medical_health": 0.2613017134682234,
+              "g:weather": 0.11681403928253706,
+              "g:tech": 0.11447414493019907
+            }
+          }
+        },
+        "checks": [
+          {
+            "name": "event_count_nonempty",
+            "ok": true,
+            "detail": "416 events"
+          },
+          {
+            "name": "route_conversion_bound_to_same_version",
+            "ok": true,
+            "detail": "all 416 events carry matching model/schema/converter"
+          },
+          {
+            "name": "native_probabilities_valid",
+            "ok": true,
+            "detail": "values in [0,1], schema-bound, sums ~1"
+          },
+          {
+            "name": "group_caliber_partition_closes",
+            "ok": true,
+            "detail": "groups partition each schema and sum to 1"
+          },
+          {
+            "name": "count_identity",
+            "ok": true,
+            "detail": "by_model={'v1': 312, 'v2': 104} by_phase={'mixed': 208, 'post_rollback': 208}"
+          },
+          {
+            "name": "legacy_projection_no_split_no_zerofill",
+            "ok": true,
+            "detail": "merged children/retired slots are null with correct status; group aggregate carried unsplit"
+          },
+          {
+            "name": "post_rollback_all_v1",
+            "ok": true,
+            "detail": "208 post-rollback events all served by v1"
+          }
+        ]
+      }
+    }
+  ]
+}

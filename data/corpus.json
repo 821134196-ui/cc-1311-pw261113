@@ -1,0 +1,31 @@
+{
+  "description": "Deterministic bilingual corpus for the dual-version publisher drill. expected_group is an analysis hint only; all results come from the local models.",
+  "corpus": [
+    {"id": "t01", "expected_group": "g:medical_health", "text": "医院医生为患者实施手术，术后诊断显示药物治疗有效，癌症疫苗临床进展顺利。"},
+    {"id": "t02", "expected_group": "g:medical_health", "text": "The hospital doctor diagnosed the patient with a rare disease and prescribed surgery plus drug therapy."},
+    {"id": "t03", "expected_group": "g:medical_health", "text": "门诊护士提醒患者按时服药，临床症状包括发烧咳嗽，确诊后需要住院治疗。"},
+    {"id": "t04", "expected_group": "g:medical_health", "text": "每天坚持瑜伽和冥想，保证充足睡眠，配合营养饮食与健身锻炼，有助于养生保健和身心健康。"},
+    {"id": "t05", "expected_group": "g:medical_health", "text": "A wellness routine of yoga, meditation, good sleep, balanced nutrition and daily exercise supports health and wellbeing."},
+    {"id": "t06", "expected_group": "g:medical_health", "text": "食疗养生建议：多吃素食、规律作息、适度减重，坚持正念冥想可以缓解压力。"},
+    {"id": "t07", "expected_group": "g:news", "text": "新华社报道，记者从发布会获悉，官方发布公告称近日将出台新的经济政策。"},
+    {"id": "t08", "expected_group": "g:news", "text": "Breaking news: reporters at the press conference announced a new statement, and the headline story spread across media."},
+    {"id": "t09", "expected_group": "g:sports", "text": "足球联赛决赛中前锋进球绝杀，球队夺冠，裁判判罚点球，主场球迷欢呼。"},
+    {"id": "t10", "expected_group": "g:sports", "text": "The basketball team won the championship in the league match; the player scored and the referee reviewed the score."},
+    {"id": "t11", "expected_group": "g:finance", "text": "央行宣布降息，股市大盘涨停，股票基金营收增长，债券利率与汇率波动影响投资信心。"},
+    {"id": "t12", "expected_group": "g:finance", "text": "The central bank cut interest rates; stock markets rallied, fund earnings and bank revenue rose, bond yields and currency rates moved."},
+    {"id": "t13", "expected_group": "g:education", "text": "大学招生考试临近，学校老师布置课程作业，学生们在课堂学习，备战高考与奖学金申请。"},
+    {"id": "t14", "expected_group": "g:education", "text": "University admission exams approach; school teachers assign coursework; students study in class for the college exam and scholarship."},
+    {"id": "t15", "expected_group": "g:entertainment", "text": "这部电影票房破纪录，导演携演员出席首映，主演的演唱会专辑同步发布，综艺明星登上热搜。"},
+    {"id": "t16", "expected_group": "g:entertainment", "text": "The movie box office broke records; the director and actors attended the premiere; the singer released a new album and concert tickets sold out."},
+    {"id": "t17", "expected_group": "g:weather", "text": "气象台预报暴雨和台风来袭，气温骤降，雷阵雨伴随高湿度，沿海地区注意防范寒潮。"},
+    {"id": "t18", "expected_group": "g:weather", "text": "Weather forecast warns of a typhoon and heavy rainstorm; temperature drops, thunderstorms with high humidity follow the heatwave."},
+    {"id": "t19", "expected_group": "g:tech", "text": "科技公司发布新一代人工智能大模型，芯片算力提升，算法开源，云计算与机器人产品亮相。"},
+    {"id": "t20", "expected_group": "g:tech", "text": "The technology company launched a new AI large language model; chip GPU compute improved, its algorithm is open source, and cloud and robot products were shown."},
+    {"id": "t21", "expected_group": "g:medical_health", "text": "健康类应用用数据记录睡眠和锻炼，算法给出营养与健身建议，帮助用户养成养生作息。"},
+    {"id": "t22", "expected_group": "g:finance", "text": "财经频道报道：科技板块大涨，人工智能芯片公司财报营收超预期，股票基金加仓。"},
+    {"id": "t23", "expected_group": "g:education", "text": "教育部门通报：学校开设人工智能编程课程，学生学习算法与代码，考试成绩纳入招生评价。"},
+    {"id": "t24", "expected_group": "g:entertainment", "text": "娱乐新闻：知名歌手的演唱会电影上映，导演和演员主演的剧情片票房大卖。"},
+    {"id": "t25", "expected_group": "g:finance", "text": "央行加息预期升温，投资者调整股票与债券仓位，银行理财收益随利率变化波动。"},
+    {"id": "t26", "expected_group": "g:weather", "text": "台风过后天气转晴，气温回升，气象台预报未来一周以多云和晴天为主。"}
+  ]
+}

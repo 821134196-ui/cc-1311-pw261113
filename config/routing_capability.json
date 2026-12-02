@@ -1,0 +1,27 @@
+{
+  "config_version": "cfg-capability-mixed-20261202",
+  "strategy": "capability",
+  "default_version": "v1",
+  "enabled_versions": ["v1", "v2"],
+  "capability_rules": [
+    {
+      "name": "v2-native-callers",
+      "any_capabilities": ["schema:labels.v2"],
+      "version": "v2",
+      "wire": "native"
+    },
+    {
+      "name": "legacy-sidecar-aware",
+      "all_capabilities": ["schema:labels.v1-order", "view:group-sidecar"],
+      "version": "v2",
+      "wire": "legacy-v1-order"
+    },
+    {
+      "name": "legacy-order-only",
+      "all_capabilities": ["schema:labels.v1-order"],
+      "version": "v1",
+      "wire": "legacy-v1-order"
+    }
+  ],
+  "note": "按调用方能力切换：声明 v2 原生契约的调用方走 v2 原生；支持组侧车的旧顺序调用方走 v2+诚实投影；纯旧顺序调用方走仍在役的 v1 原生旧顺序。规则按序匹配，停用版本会回退 default。"
+}

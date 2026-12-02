@@ -1,0 +1,8 @@
+# This project runs on the Python 3.11 standard library only.
+# No third-party packages are required: no numpy / flask / pytest.
+#
+# Optional tooling used by the smoke script (already present in the dev image):
+#   curl, jq, bash
+#
+# If you want to run the unittest suite with pytest instead:
+#   pip install pytest && python3 -m pytest tests/

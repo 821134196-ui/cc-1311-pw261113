@@ -1,0 +1,13 @@
+{
+  "config_version": "cfg-baseline-v1-20261202",
+  "strategy": "tenant_pin",
+  "default_version": "v1",
+  "enabled_versions": ["v1"],
+  "tenant_pins": {
+    "acme-bank": "v1",
+    "weathertech": "v1",
+    "globemedia": "v1",
+    "healthline": "v1"
+  },
+  "note": "回滚基线（last-known-good）：v2 路由全部撤除并停用，所有租户回到 v1 原生九标签顺序。"
+}

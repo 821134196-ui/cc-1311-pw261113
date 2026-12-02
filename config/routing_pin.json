@@ -1,0 +1,13 @@
+{
+  "config_version": "cfg-pin-mixed-20261202",
+  "strategy": "tenant_pin",
+  "default_version": "v1",
+  "enabled_versions": ["v1", "v2"],
+  "tenant_pins": {
+    "acme-bank": "v1",
+    "weathertech": "v1",
+    "globemedia": "v2",
+    "healthline": "v2"
+  },
+  "note": "逐租户锁版本：acme-bank 与 weathertech 锁定 v1；globemedia 与 healthline 锁定 v2。调用方能力只决定输出视图（原生或旧顺序投影）。"
+}
